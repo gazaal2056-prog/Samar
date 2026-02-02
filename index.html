@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EMAD-WIFI - تسجيل الدخول</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+
+  body {
+    margin: 0;
+    font-family: 'Cairo', sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(145deg, #1e1e2f, #2c2c3e);
+    perspective: 1000px;
+  }
+
+  .container {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    padding: 40px 50px;
+    border-radius: 25px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    max-width: 420px;
+    width: 90%;
+    text-align: center;
+    transform: rotateY(0deg);
+    transition: transform 0.8s;
+  }
+  .container:hover {
+    transform: rotateY(5deg);
+  }
+
+  .logo {
+    font-size: 38px;
+    font-weight: 900;
+    color: #ffffff; /* EMAD أبيض */
+    margin-bottom: 15px;
+  }
+  .logo span {
+    color: #ffd700; /* WIFI ذهبي */
+  }
+  .logo {
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.6);
+  }
+
+  .welcome {
+    font-size: 20px;
+    margin-bottom: 25px;
+    color: #f0f0f0;
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.4);
+  }
+
+  .info {
+    margin-bottom: 15px;
+    font-size: 15px;
+    color: #e0e0e0;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+  }
+
+  .status {
+    font-size: 17px;
+    font-weight: bold;
+    color: #ffd700; /* ذهبي */
+    margin: 15px 0;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+  }
+
+  .loader {
+    border: 8px solid rgba(255,255,255,0.2);
+    border-top: 8px solid #ffd700;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    animation: spin 1s linear infinite;
+    margin: 20px auto;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+  }
+  @keyframes spin {
+    0% { transform: rotate(0deg);}
+    100% { transform: rotate(360deg);}
+  }
+
+  .network-info {
+    font-size: 14px;
+    color: #ffffff;
+    margin-top: 20px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+  }
+
+  .footer {
+    margin-top: 25px;
+    font-size: 13px;
+    color: #dcdcdc;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.4);
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="logo">EMAD<span>-WIFI</span></div>
+    <div class="welcome">أهلاً بك! صفحة صيانة الشبكة</div>
+    <div class="info" id="date"></div>
+    <div class="info" id="time"></div>
+
+    <div class="status">جاري عمل صيانة بسيطة على الشبكة... شكراً لتفهمكم</div>
+    <div class="loader"></div>
+
+    <div class="network-info">
+      إدارة الشبكة: EMAD-WIFI <br>
+      الرقم: 0599521464
+    </div>
+
+    <div class="footer">نتمنى لكم تجربة ممتعة مع شبكتنا</div>
+  </div>
+
+<script>
+  // تحديث الساعة والتاريخ تلقائياً
+  function updateTime() {
+    const now = new Date();
+    const date = now.toLocaleDateString('ar-EG', {weekday:'long', year:'numeric', month:'long', day:'numeric'});
+    const time = now.toLocaleTimeString('ar-EG', {hour: '2-digit', minute:'2-digit', second:'2-digit'});
+    document.getElementById('date').innerText = date;
+    document.getElementById('time').innerText = time;
+  }
+  setInterval(updateTime, 1000);
+  updateTime();
+</script>
+</body>
+</html>
